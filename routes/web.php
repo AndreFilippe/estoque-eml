@@ -13,6 +13,7 @@ use App\Http\Controllers\SellerInventoryController;
 use App\Http\Controllers\CashController;
 use App\Http\Controllers\AdminCashController;
 use App\Http\Controllers\RestockRequestController;
+use App\Http\Controllers\AuditController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -51,6 +52,8 @@ Route::middleware(['auth'])->group(function () {
         
         Route::post('restock/{restockRequest}/approve', [RestockRequestController::class, 'approve'])->name('restock.approve');
         Route::post('restock/{restockRequest}/reject', [RestockRequestController::class, 'reject'])->name('restock.reject');
+        
+        Route::get('audits', [AuditController::class, 'index'])->name('admin.audits.index');
     });
 
     // Módulo de Vendedores (Acessível a todos autenticados)

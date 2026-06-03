@@ -93,6 +93,11 @@
                                 <i class="bi bi-arrow-repeat me-2"></i> Aprovar Reposições
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.audits.index') }}" class="nav-link {{ request()->routeIs('admin.audits.*') ? 'active' : '' }}">
+                                <i class="bi bi-shield-lock me-2"></i> Auditoria de Dados
+                            </a>
+                        </li>
                         @endif
                         
                         @if(!auth()->user()->isAdmin())
