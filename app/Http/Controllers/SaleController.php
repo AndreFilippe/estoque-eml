@@ -26,6 +26,10 @@ class SaleController extends Controller
     {
         $query = Sale::with(['customer', 'seller']);
 
+        if (!Auth::user()->isAdmin()) {
+            $query->where('seller_id', Auth::id());
+        }
+
         if ($request->filled('sale_id')) {
             $query->where('id', $request->input('sale_id'));
         }
@@ -71,12 +75,20 @@ class SaleController extends Controller
 
     public function show(Sale $sale)
     {
+        if (!Auth::user()->isAdmin() && $sale->seller_id !== Auth::id()) {
+            abort(403, 'Acesso não autorizado a esta venda.');
+        }
+
         $sale->load(['customer', 'items.product']);
         return view('sales.show', compact('sale'));
     }
 
     public function destroy(Sale $sale)
     {
+        if (!Auth::user()->isAdmin() && $sale->seller_id !== Auth::id()) {
+            abort(403, 'Acesso não autorizado para cancelar esta venda.');
+        }
+
         $this->saleService->cancelSale($sale);
         return redirect()->route('sales.index')->with('success', 'Venda cancelada e estoque devolvido.');
     }
