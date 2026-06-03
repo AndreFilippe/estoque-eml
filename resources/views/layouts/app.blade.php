@@ -178,5 +178,39 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Previne duplo clique e adiciona um visual de "Carregando" em todos os formulários
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    if (form.classList.contains('is-submitting')) {
+                        e.preventDefault();
+                        return;
+                    }
+                    
+                    // Respeita a validação nativa do HTML5
+                    if (!form.checkValidity()) {
+                        return;
+                    }
+
+                    form.classList.add('is-submitting');
+                    
+                    // Pega botões que são de submit
+                    const submitBtns = form.querySelectorAll('button[type="submit"], button:not([type]), input[type="submit"]');
+                    
+                    submitBtns.forEach(btn => {
+                        btn.disabled = true;
+                        
+                        if (btn.tagName.toLowerCase() === 'button') {
+                            // Preserva a largura do botão se possível e adiciona o spinner
+                            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Processando...';
+                        } else if (btn.tagName.toLowerCase() === 'input') {
+                            btn.value = 'Processando...';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
 </body>
 </html>
